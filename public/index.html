@@ -1,0 +1,54 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0d1117">
+<title>BTC SMC Analyzer</title>
+<link rel="manifest" href="/manifest.webmanifest"><link rel="icon" href="/icons/icon-192.png"><link rel="apple-touch-icon" href="/icons/icon-192.png">
+<link rel="stylesheet" href="/style.css">
+<script src="/vendor/lwc.js"></script></head><body>
+<header>
+  <div class="brand"><b>BTCUSD.P</b> <small>Delta Exchange India</small></div>
+  <div id="price" class="price">--</div>
+  <div class="tabs" id="tfs"><button data-tf="1m" class="on">1m</button><button data-tf="5m">5m</button><button data-tf="15m">15m</button><button data-tf="1h">1h</button></div>
+  <div id="countdown" class="cd"></div>
+  <div id="live" class="live"><i></i><span>connecting</span></div>
+  <button id="logout" class="hbtn">Logout</button>
+</header>
+<main>
+  <section class="chartwrap">
+    <div class="toolbar">
+      <div class="modes"><button data-mode="clean">CLEAN</button><button data-mode="full">FULL SMC</button></div>
+      <div class="tgs">
+        <label class="tg"><input type="checkbox" data-k="fvg"><i style="background:#388bfd"></i>FVG</label>
+        <label class="tg"><input type="checkbox" data-k="ob"><i style="background:#ff9800"></i>OB</label>
+        <label class="tg"><input type="checkbox" data-k="liq"><i style="background:#8957e5"></i>Liquidity</label>
+        <label class="tg"><input type="checkbox" data-k="bos"><i class="ln"></i>BOS/CHoCH</label>
+        <label class="tg"><input type="checkbox" data-k="ote"><i style="background:#d2b4fe"></i>OTE</label>
+        <label class="tg"><input type="checkbox" data-k="sweep"><i class="dot"></i>Sweep</label>
+        <label class="tg"><input type="checkbox" data-k="disp"><i class="tri"></i>DISP</label>
+      </div></div>
+    <div class="chartbox"><div id="chart"></div><canvas id="overlay"></canvas></div>
+    <div class="legend">
+      <span><i style="background:#388bfd"></i>FVG fair value gap</span><span><i style="background:#ff9800"></i>OB order block</span>
+      <span><i style="background:#a855f7"></i>BB breaker block</span><span><i style="background:#8957e5"></i>EQH/EQL equal highs/lows</span>
+      <span><i class="ln"></i>BOS break of structure (solid)</span><span><i class="ln dashed"></i>CHoCH change of character (dashed)</span>
+      <span><i class="dot"></i>SWEEP liquidity sweep</span><span><i style="background:#d2b4fe"></i>OTE 62-79% entry zone</span>
+      <span><i class="tri"></i>DISP displacement</span><span><i style="background:#3fb950"></i>Entry/TP</span><span><i style="background:#f85149"></i>SL</span>
+      <label><input type="checkbox" id="sound"> alert sound</label>
+    </div></section>
+  <aside>
+    <div id="signal" class="card">Loading…</div>
+    <div id="trade" class="card"></div>
+    <div class="card"><h3>Multi-timeframe</h3><div id="mtf" class="mtf"></div></div>
+    <div class="card"><h3>ICT (<span id="ictTf"></span>)</h3><div id="ict"></div></div>
+  </aside>
+</main>
+<section class="panel">
+  <div class="ptabs"><button data-p="zones" class="on">SMC zones</button><button data-p="events">Structure &amp; sweeps</button><button data-p="history">Signal history</button><button data-p="settings">Alerts</button></div>
+  <div class="filters" id="filters">
+    <select id="ftf"><option value="all">All TFs</option><option>1m</option><option>5m</option><option>15m</option><option>1h</option></select>
+    <label><input type="checkbox" id="activeOnly" checked> active only</label>
+  </div>
+  <div class="tablewrap" id="table"></div>
+</section>
+<footer>Analysis only. No trading, no exchange credentials. Not financial advice.</footer>
+<script src="/smc.js"></script><script src="/overlay.js"></script><script src="/app.js"></script></body></html>

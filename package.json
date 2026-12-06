@@ -1,0 +1,16 @@
+{
+  "name": "btc-smc-analyzer",
+  "version": "2.0.0",
+  "private": true,
+  "scripts": {
+    "start": "node server.js",
+    "test": "node test/smc.test.js && node test/integration.test.js", "hash-pin": "node scripts/hash-pin.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "lightweight-charts": "4.2.0",
+    "web-push": "^3.6.7"
+  }
+}
